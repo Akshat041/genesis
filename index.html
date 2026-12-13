@@ -1,0 +1,44 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Genesis • Project Frontier</title>
+<link rel="stylesheet" href="style.css">
+<header>
+<svg width="46" height="46" viewBox="-25 -25 50 50" aria-hidden="true"><g stroke="currentColor" fill="none"><circle r="19" stroke-dasharray="1 2.316" stroke-width="6"/><circle r="13"/><path d="M-13 1H13M-12 5H12M-9 9H9"/><path d="M-8 -2a8 8 0 0116 0" fill="currentColor"/></g></svg>
+<div class="word">GENESIS<small>PROJECT FRONTIER</small></div>
+<div class="tagline">A living civilization experiment</div><nav><button id="guide">Field guide</button><button id="compare">Experiments</button><button id="config">Environment</button><button id="new">New world</button></nav>
+</header>
+<main>
+<canvas id="map" aria-label="World map. Select a person to inspect."></canvas>
+<div class="north">N<svg viewBox="-25 -25 50 50"><circle r="17" fill="none" stroke="currentColor" stroke-width=".6"/><path d="M0 -24L5 -5L23 0L5 5L0 24L-5 5L-23 0L-5 -5Z" fill="currentColor"/><path d="M0 0V24L-5 5L-23 0ZM0 0V-24L5 -5L23 0Z" fill="#466469"/></svg></div>
+<div class="layers panel"><button data-layer="terrain" class="on">Terrain</button><button data-layer="food">Food</button><button data-layer="homes">Society</button></div>
+<div class="zoom panel"><button id="plus" title="Zoom in">+</button><button id="fit" title="Fit world">⌖</button><button id="minus" title="Zoom out">−</button></div>
+<div id="context" hidden><button id="return">← World</button><span id="where"></span></div>
+<div id="tip">Select a person to follow their journey</div>
+<aside id="rail">
+<div class="eyebrow"><i></i><span id="status">LIVE</span> <span id="seedlabel"></span></div>
+<div id="overview">
+<div class="numbers"><div>Population<div class="big" id="population"></div></div><canvas id="spark" aria-label="Recent population trend"></canvas></div>
+<div class="pair"><span>Births <b id="births"></b></span><span>Deaths <b id="deaths"></b></span></div>
+<div id="headline"></div>
+<div class="pair tools"><button id="details">Full census</button><button id="inspect">Follow someone →</button></div>
+<div class="journal"><small>FIELD JOURNAL</small><button id="archive">History →</button></div>
+<div id="stories"></div>
+</div>
+<div id="individual" hidden></div>
+</aside>
+<div class="legend" id="legend"></div>
+<div class="transport panel">
+<div class="clock"><small>WORLD TIME</small><strong id="day"></strong></div>
+<button id="play" aria-label="Pause"></button><button aria-label="Step one day" id="step" title="Advance one day"></button>
+<div id="rates"><button class="on">1×</button><button>5×</button><button>20×</button><button>100×</button></div>
+</div>
+<button id="mobile" class="panel">Census</button>
+<button id="brief"><small id="briefday"></small><span id="brieftext"></span></button>
+</main>
+<dialog id="dialog"><button id="close" aria-label="Close">×</button><div id="content"></div></dialog>
+<script src="engine.js"></script>
+<script src="map.js"></script>
+<script src="app.js"></script>
+</html>
